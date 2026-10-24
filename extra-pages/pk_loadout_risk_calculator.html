@@ -25,6 +25,14 @@
     <div class="row" style="justify-content:space-between; align-items:flex-start;">
       <div class="row" style="align-items:flex-start;">
         <div class="field">
+          Blessed Status Version
+          <div class="optlist" id="blessedVersionOptions">
+            <label class="opt"><input type="radio" name="blessedVersion" value="5" checked>5% Fee Version</label>
+            <label class="opt"><input type="radio" name="blessedVersion" value="50">50% Fee Version</label>
+            <label class="opt"><input type="radio" name="blessedVersion" value="100">100% Fee Version</label>
+          </div>
+        </div>
+        <div class="field">
           Blessed Status zone
           <div class="optlist" id="blessedZoneOptions">
             <label class="opt"><input type="radio" name="blessedZone" value="deep" checked>Deep wildy (5% fee)</label>
@@ -95,17 +103,29 @@
       </div>
     </div>
 
-    <div class="totals">
-      <div class="stat"><div class="label">Grand total</div><div class="value" id="totAll">--</div></div>
-    </div>
-    <div class="quick-risk-headrow">
-      <span class="quick-risk-head">Value Risked on Death</span>
-      <span class="qr-col-head">%age of Total</span>
-      <span class="qr-col-head">%age vs PvM</span>
-    </div>
     <div class="quick-risk-wrap">
       <div class="quick-risk-main">
+        <div class="totals">
+          <div class="stat"><div class="label">Grand total</div><div class="value" id="totAll">--</div></div>
+        </div>
+        <div class="quick-risk-headrow">
+          <span class="quick-risk-head">Value Risked on Death</span>
+          <span class="qr-col-head">%age of Total</span>
+          <span class="qr-col-head">%age vs PvM</span>
+        </div>
         <div class="quick-risk" id="quickRisk"></div>
+        <div class="quick-risk-headrow">
+          <span class="quick-risk-head">Value of Post-Wilderness Loot Saved On Death</span>
+          <span class="qr-col-head">%age of Loot</span>
+          <span class="qr-col-head">%age vs PvM</span>
+        </div>
+        <div class="quick-risk" id="quickProfit"></div>
+        <div class="quick-risk-headrow">
+          <span class="quick-risk-head">Profit Saved on Death</span>
+          <span class="qr-col-head">%age of Loot</span>
+          <span class="qr-col-head">%age vs PvM</span>
+        </div>
+        <div class="quick-risk" id="quickNet"></div>
         <div class="quick-risk-note">Note: Untradeable items are not fully implemented into this calculation because there are so many different rules for untradeable items.</div>
       </div>
       <div class="quick-risk-controls">
@@ -128,6 +148,14 @@
           <div class="optlist" id="blessedProtectOptions2">
             <label class="opt"><input type="radio" name="blessedProtectB" value="none" checked>Protects no items +1</label>
             <label class="opt"><input type="radio" name="blessedProtectB" value="top3">Protects 3 items +1</label>
+          </div>
+        </div>
+        <div class="field">
+          Blessed Status Version
+          <div class="optlist" id="blessedVersionOptions2">
+            <label class="opt"><input type="radio" name="blessedVersionB" value="5" checked>5% Fee Version</label>
+            <label class="opt"><input type="radio" name="blessedVersionB" value="50">50% Fee Version</label>
+            <label class="opt"><input type="radio" name="blessedVersionB" value="100">100% Fee Version</label>
           </div>
         </div>
       </div>
@@ -195,6 +223,34 @@ const PRESETS = {
     lootingBag: [
       {name:"Adamant platebody", qty:1}
     ]
+  },
+  bareminimum: {
+    label: "Bare Minimum PKer",
+    source: "https://www.youtube.com/shorts/-HfpH19IL30",
+    equipment: {
+      head:"Xerician hat", cape:"Saradomin cape", neck:"Amulet of glory",
+      ammo:"Diamond bolts (e)", weapon:"Staff of water", body:"Xerician top", shield:"Unholy book",
+      legs:"Xerician robe", hands:"Rune gloves", feet:"Climbing boots",
+      ring:"Ring of recoil"
+    },
+    equipmentQty: { ammo:50 },
+    inventory: [
+      {name:"Black d'hide body", qty:1},
+      {name:"Black d'hide chaps", qty:1},
+      {name:"Rune crossbow", qty:1},
+      {name:"Dragon dagger(p++)", qty:1},
+      {name:"Dragon defender", qty:1},
+      // Food, potions and ice sacks copied from "Loadout I would use".
+      {name:"Super combat potion(4)", qty:1},
+      {name:"Ranging potion(4)", qty:1},
+      {name:"Stamina potion(4)", qty:1},
+      {name:"Blighted ancient ice sack", qty:100},
+      {name:"Blighted super restore(4)", qty:3},
+      {name:"Saradomin brew(4)", qty:2},
+      {name:"Blighted karambwan", qty:4},
+      {name:"Blighted anglerfish", qty:9}
+    ],
+    lootingBag: []
   },
   budget: {
     label: "Confused PKer",
@@ -648,12 +704,14 @@ const PRESETS = {
   chinhunter1: {
     label: "Chinchompa Hunter #1",
     source: "https://youtu.be/yanL6dRfqI4?t=245",
+    // The chinchompas are the catch, so they sit in the looting bag.
+    defaultLootingBag: true,
     equipment: {
       cape:"Max cape", neck:"Phoenix necklace", weapon:"Dinh's bulwark",
       body:"Masori body (f)", legs:"Masori chaps (f)"
     },
     inventory: [
-      {name:"Black chinchompa", qty:500},
+      {name:"Looting bag", qty:1},
       {name:"Box trap", qty:5},
       {name:"Royal seed pod", qty:1},
       {name:"Blighted super restore(4)", qty:5},
@@ -662,11 +720,15 @@ const PRESETS = {
       // "the rest is saradomin brews" - fills the remaining 12 of 28 squares
       {name:"Saradomin brew(4)", qty:12}
     ],
-    lootingBag: []
+    lootingBag: [
+      {name:"Black chinchompa", qty:500}
+    ]
   },
   chinhunter2: {
     label: "Chinchompa Hunter #2",
     source: "https://youtu.be/yanL6dRfqI4?t=272",
+    // The chinchompas are the catch, so they sit in the looting bag.
+    defaultLootingBag: true,
     equipment: {
       head:"Justiciar faceguard", cape:"Infernal cape", neck:"Phoenix necklace",
       ammo:"Rada's blessing 4", weapon:"Dinh's bulwark", body:"Justiciar chestguard",
@@ -675,7 +737,7 @@ const PRESETS = {
     },
     // Same inventory as Chinchompa Hunter #1.
     inventory: [
-      {name:"Black chinchompa", qty:500},
+      {name:"Looting bag", qty:1},
       {name:"Box trap", qty:5},
       {name:"Royal seed pod", qty:1},
       {name:"Blighted super restore(4)", qty:5},
@@ -684,11 +746,15 @@ const PRESETS = {
       // "the rest is saradomin brews" - fills the remaining 12 of 28 squares
       {name:"Saradomin brew(4)", qty:12}
     ],
-    lootingBag: []
+    lootingBag: [
+      {name:"Black chinchompa", qty:500}
+    ]
   },
   chinhunter3: {
     label: "Chinchompa Hunter #3",
     source: "https://oldschool.runescape.wiki/w/Hunter_training#Staff_of_the_dead_(high-risk)",
+    // The chinchompas are the catch, so they sit in the looting bag.
+    defaultLootingBag: true,
     equipment: {
       head:"Serpentine helm", cape:"Max cape", neck:"Phoenix necklace", ammo:"Rada's blessing 4",
       weapon:"Toxic staff of the dead", body:"Masori body (f)", shield:"Elysian spirit shield",
@@ -697,7 +763,7 @@ const PRESETS = {
     },
     // Same inventory as Chinchompa Hunter #1.
     inventory: [
-      {name:"Black chinchompa", qty:500},
+      {name:"Looting bag", qty:1},
       {name:"Box trap", qty:5},
       {name:"Royal seed pod", qty:1},
       {name:"Blighted super restore(4)", qty:5},
@@ -706,11 +772,15 @@ const PRESETS = {
       // "the rest is saradomin brews" - fills the remaining 12 of 28 squares
       {name:"Saradomin brew(4)", qty:12}
     ],
-    lootingBag: []
+    lootingBag: [
+      {name:"Black chinchompa", qty:500}
+    ]
   },
   chinhunter4: {
     label: "Chinchompa Hunter #4",
     source: "https://oldschool.runescape.wiki/w/Hunter_training#Staff_of_the_dead_(high-risk)",
+    // The chinchompas are the catch, so they sit in the looting bag.
+    defaultLootingBag: true,
     equipment: {
       head:"Helm of neitiznot", cape:"Imbued saradomin cape", neck:"Amulet of glory",
       ammo:"Holy blessing", weapon:"Staff of the dead", body:"Karil's leathertop",
@@ -719,7 +789,7 @@ const PRESETS = {
     },
     // Same inventory as Chinchompa Hunter #1.
     inventory: [
-      {name:"Black chinchompa", qty:500},
+      {name:"Looting bag", qty:1},
       {name:"Box trap", qty:5},
       {name:"Royal seed pod", qty:1},
       {name:"Blighted super restore(4)", qty:5},
@@ -728,11 +798,15 @@ const PRESETS = {
       // "the rest is saradomin brews" - fills the remaining 12 of 28 squares
       {name:"Saradomin brew(4)", qty:12}
     ],
-    lootingBag: []
+    lootingBag: [
+      {name:"Black chinchompa", qty:500}
+    ]
   },
   chinhunter5: {
     label: "Chinchompa Hunter #5",
     source: "https://oldschool.runescape.wiki/w/Hunter_training#Staff_of_the_dead_(high-risk)",
+    // The chinchompas are the catch, so they sit in the looting bag.
+    defaultLootingBag: true,
     equipment: {
       head:"Torag's helm", cape:"Imbued saradomin cape", neck:"Amulet of glory",
       ammo:"Holy blessing", weapon:"Dinh's bulwark", body:"Torag's platebody",
@@ -742,7 +816,7 @@ const PRESETS = {
     // Chinchompa Hunter #4's inventory with Karil's top and skirt carried instead of
     // worn - two anglerfish come out to make room for them, keeping it at 28 squares.
     inventory: [
-      {name:"Black chinchompa", qty:500},
+      {name:"Looting bag", qty:1},
       {name:"Box trap", qty:5},
       {name:"Royal seed pod", qty:1},
       {name:"Karil's leathertop", qty:1},
@@ -752,7 +826,9 @@ const PRESETS = {
       {name:"Anti-venom+(4)", qty:1},
       {name:"Saradomin brew(4)", qty:12}
     ],
-    lootingBag: []
+    lootingBag: [
+      {name:"Black chinchompa", qty:500}
+    ]
   },
   maxf2p: {
     label: "F2P PKer",
@@ -823,8 +899,23 @@ const PRESETS = {
       {name:"Blighted anglerfish", qty:9},
       {name:"Looting bag", qty:1}
     ],
+    // Copied from Mass Wildy Agility Skiller.
     lootingBag: [
-      {name:"Rune platebody", qty:100, noted:true}
+      {name:"Blighted anglerfish", qty:481, noted:true},
+      {name:"Blighted karambwan", qty:310, noted:true},
+      {name:"Blighted manta ray", qty:408, noted:true},
+      {name:"Blighted super restore(4)", qty:141, noted:true},
+      {name:"Blighted super restore(4)", qty:4},
+      {name:"Rune med helm", qty:13, noted:true},
+      {name:"Rune platebody", qty:10, noted:true},
+      {name:"Rune chainbody", qty:34, noted:true},
+      {name:"Adamant full helm", qty:7, noted:true},
+      {name:"Adamant platelegs", qty:8, noted:true},
+      {name:"Adamant kiteshield", qty:28, noted:true},
+      {name:"Mithril plateskirt", qty:9, noted:true},
+      {name:"Mithril chainbody", qty:3, noted:true},
+      {name:"Mithril platelegs", qty:5, noted:true},
+      {name:"Burning amulet(5)", qty:1}
     ]
   },
   wildyagility: {
@@ -916,7 +1007,10 @@ const UNTRADEABLE = {
   // their own and must not be flagged as a missing price lookup.
   "Imbued zamorak cape": 0,
   "Imbued saradomin cape": 0,
-  "Unholy book": 0,       // assembled book, untradeable - priced from its pages below
+  // Mage Arena god cape - untradeable, and a lost one is re-obtained from the Mage
+  // Arena statues for free, so losing it costs nothing.
+  "Saradomin cape": 0,
+  "Unholy book": 0,      // assembled book, untradeable - priced from its pages below
   // Untradeable Desert Treasure II reward - no GE listing, but it's re-buyable from the
   // Mysterious Bandit for 75,000 coins, so that re-buy is what losing it actually costs.
   "Ring of shadows": 75000,
@@ -972,7 +1066,7 @@ const STACKABLE_ITEMS = new Set([
   "Blighted vengeance sack", "Teleport to house (tablet)",
   "Blighted teleport spell sack", "Blighted entangle sack", "Adamant seeds",
   "Smoke rune", "Wrath rune", "Air rune", "Fire rune",
-  "Diamond dragon bolts (e)", "Seeking dragon arrow",
+  "Diamond dragon bolts (e)", "Diamond bolts (e)", "Seeking dragon arrow",
   "Blighted ancient ice sack", "Zulrah's scales",
   "Dragon javelin", "Rune knife", "Earth rune", "Astral rune",
   "Varrock teleport (tablet)", "Broad bolts",
@@ -1040,7 +1134,13 @@ let discountedActivityChoice = 'Desert Treasure II bosses';
 let discountThresholdMet = false; // whether the kill/attempt/wave threshold has been passed
 let ironman = false; // 50% discount on Gravestone & Death's Office (and Discounted Office) reclaim fees
 let lootingBagEnabled = false; // toggles whether the looting bag (and its contents) exists at all
-let blessedZone = 'deep'; // 'deep' = 5% fee, 'shallow' = 1% fee at or below level 10 Wilderness
+// Fee version, as a percent, on items brought into the Wilderness. Looting bag contents
+// stay at 25% in every version.
+//   5   - the original design, with the 1% shallow-wildy rate from blessedZone below.
+//   50  - flat 50% on brought-in items, at any depth.
+//   100 - flat 100% on brought-in items, at any depth.
+let blessedVersion = 5;
+let blessedZone = 'deep'; // 5% version only: 'deep' = 5% fee, 'shallow' = 1% fee at or below level 10 Wilderness
 // How much Blessed Status shields from the death fee:
 //   'none' - mirrors Skulling: nothing is protected except the single Protect Item slot.
 //   'top3' - mirrors Neutral Status: your 3 most valuable items (4 with Protect Item)
@@ -1514,7 +1614,8 @@ const EQUIPMENT_LEVEL_REQ = {
   "Torag's helm": 70,
   "Torag's platebody": 70,
   "Torag's platelegs": 70,
-  "Boots of brimstone": 70
+  "Boots of brimstone": 70,
+  "Saradomin cape": 60    // 60 Magic to wear
 };
 
 // Real per-item death behaviour for the untradeable items used in these presets, since
@@ -1661,7 +1762,8 @@ function calcRisk(items){
     return { keptCount: kept.length, keptValue, lostValue: (nonLootbagTotal - keptValue) + lootbagTotal };
   }
 
-  const blessedRate = blessedZone === 'shallow' ? 0.01 : 0.05;
+  const blessedRate = blessedVersion !== 5 ? blessedVersion / 100
+    : (blessedZone === 'shallow' ? 0.01 : 0.05);
 
   const gravestoneItemFee = (value) => {
     if(value >= 10000000) return 100000;
@@ -1925,7 +2027,7 @@ function calcRisk(items){
   // active, which saves exactly ONE item (the single most valuable one) from incurring
   // any fee at all. Everything else pays a fee based on when you got it:
   //   - Items brought into the Wilderness (equipment + normal inventory): 5%, or 1% at
-  //     or below level 10 Wilderness.
+  //     or below level 10 Wilderness - or a flat 50%/100% in those fee versions.
   //   - Items obtained after entering the Wilderness (looting bag contents): 25%, no
   //     shallow-wildy discount.
   // Total fee floors at 100,000 (the activation cost), paid to the killer via a
@@ -2047,6 +2149,7 @@ function calcRisk(items){
         ? `${protectItem ? 4 : 3} items (rest reclaimable for a fee)`
         : (protectItem ? '1 item (rest reclaimable for a fee)' : 'All reclaimable for a fee'),
       fee,
+      lootFee: lootbagFee,   // the 25% charged on looting bag loot, for the profit summary
       feeLines: [
         { label:'Total', amount: fee, isTotal: true },
         { label:'Minimum risk', amount: MINIMUM_RISK },
@@ -2129,7 +2232,24 @@ function calcRisk(items){
     });
   }
 
-  return { total, scenarios };
+  // Profit = looting bag loot (items obtained after entering the Wilderness). How much
+  // of it each death leaves you with, after that death's fee on the loot itself.
+  const lootTotal = lootbagSorted.reduce((a,i)=>a+i.value,0);
+  const ironMult = ironman ? 0.5 : 1;
+  const lootKeptById = {
+    'gravestone':        lootTotal - Math.round(feeGravestoneTiered(lootbagSorted) * ironMult),
+    'deaths-office':     lootTotal - Math.round(feeDeathsOffice(lootbagSorted) * ironMult),
+    'blessed-status':    lootTotal - (scenarios.find(s => s.id === 'blessed-status').lootFee || 0),
+    // Every PvP death without Blessed Status hands the whole bag to the killer.
+    'pvp-wildy-neutral': 0,
+    'pvp-wildy-skull':   0,
+    'high-risk':         0
+  };
+  scenarios.forEach(s => {
+    if(s.id in lootKeptById) s.lootKept = Math.max(0, lootKeptById[s.id]);
+  });
+
+  return { total, lootTotal, scenarios };
 }
 
 function riskColor(fee, total){
@@ -2159,21 +2279,48 @@ function pctLabel(part, whole){
   return Math.round(pct) + '%';
 }
 
+// Fills the summary lists. 'risked' shows what each death costs; 'profit' shows how
+// much of the looting bag loot survives the death; 'net' shows the loot minus the
+// death's whole cost (gear fees, minimums, charges and all), which goes negative when
+// the death cost more than the trip made.
 function renderQuickRisk(result){
-  const box = document.getElementById('quickRisk');
+  renderQuickList('quickRisk', result, 'risked');
+  renderQuickList('quickProfit', result, 'profit');
+  renderQuickList('quickNet', result, 'net');
+}
+
+function renderQuickList(boxId, result, mode){
+  const box = document.getElementById(boxId);
   box.innerHTML = '';
   if(!result) return;
-  const { total, scenarios } = result;
+  const { scenarios } = result;
+  // The profit lists are measured against the loot alone, not the whole loadout.
+  const total = (mode === 'profit' || mode === 'net') ? result.lootTotal : result.total;
+  // Each mode's amount, plus the value lost that it implies (which drives the colour).
+  const amountOf = s => {
+    if(mode === 'profit') return s.lootKept;
+    if(mode === 'net') return total - s.fee;
+    return s.fee;
+  };
+  const lostOf = s => mode === 'profit' ? total - s.lootKept : s.fee;
+  const hasAmount = s => mode === 'profit'
+    ? typeof s.lootKept === 'number'
+    : s.fee !== null && s.fee !== undefined;
+  // Net profit is coloured by its sign: green when the trip still came out ahead.
+  const colorOf = s => mode === 'net'
+    ? (amountOf(s) >= 0 ? 'var(--green)' : 'var(--red)')
+    : riskColor(lostOf(s), total);
 
   // Everything is also expressed relative to a normal PvM death, so Death's Office is
   // the 100% baseline for the second column.
   const officeRow = scenarios.find(x => x.id === 'deaths-office');
-  const officeFee = officeRow && typeof officeRow.fee === 'number' ? officeRow.fee : 0;
+  const officeAmount = officeRow && hasAmount(officeRow) ? amountOf(officeRow) : 0;
 
   QUICK_RISK_IDS.forEach(id => {
     const s = scenarios.find(x => x.id === id);
     if(!s) return;
-    const hasFee = s.fee !== null && s.fee !== undefined;
+    const hasFee = hasAmount(s);
+    const amount = hasFee ? amountOf(s) : null;
     // Blessed Status is the concept this page is arguing for, so its name is picked out
     // in gold in the summary list.
     const name = s.id === 'blessed-status'
@@ -2181,15 +2328,15 @@ function renderQuickRisk(result){
       : s.name;
     // Share of the loadout's grand total, and the same cost measured against a normal
     // PvM (Death's Office) death.
-    const pctText = hasFee ? pctLabel(s.fee, total) : '--';
-    const vsPvmText = hasFee ? pctLabel(s.fee, officeFee) : '--';
+    const pctText = hasFee ? pctLabel(amount, total) : '--';
+    const vsPvmText = hasFee ? pctLabel(amount, officeAmount) : '--';
     const line = document.createElement('div');
     line.className = 'qr-line';
     line.innerHTML =
       `<div class="qr-row">` +
         `<span class="qr-name">${name}</span>` +
-        `<span class="qr-value" style="color:${hasFee ? riskColor(s.fee, total) : 'var(--text-muted)'}">` +
-        `${hasFee ? fmtGp(s.fee) : (s.feeText || 'Varies')}</span>` +
+        `<span class="qr-value" style="color:${hasFee ? colorOf(s) : 'var(--text-muted)'}">` +
+        `${hasFee ? fmtGp(amount) : (s.feeText || 'Varies')}</span>` +
       `</div>` +
       `<span class="qr-pct">${pctText}</span>` +
       `<span class="qr-pct">${vsPvmText}</span>`;
@@ -2422,6 +2569,16 @@ function init(){
     setOptionGroup('blessedZone', blessedZone);
   });
   wireOptionList('blessedZoneOptions', 'blessedZone', v => { blessedZone = v; });
+  // The zone only changes the rate in the 5% version, so it's dimmed in the others.
+  const syncZoneActive = () => document.getElementById('blessedZoneOptions')
+    .classList.toggle('inactive', blessedVersion !== 5);
+  const pickVersion = v => {
+    blessedVersion = Number(v);
+    syncZoneActive();
+  };
+  wireOptionList('blessedVersionOptions',  'blessedVersion', pickVersion);
+  wireOptionList('blessedVersionOptions2', 'blessedVersion', pickVersion);
+  syncZoneActive();
   wireOptionList('blessedProtectOptions',  'blessedProtect', v => { blessedProtect = v; });
   wireOptionList('blessedProtectOptions2', 'blessedProtect', v => { blessedProtect = v; });
   wireOptionList('ironmanOptions',     'ironman',     v => { ironman = (v === 'ironman'); });

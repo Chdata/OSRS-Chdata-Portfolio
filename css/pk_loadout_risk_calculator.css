@@ -62,6 +62,7 @@
 
   /* single-select option lists (radios styled as checkboxes) */
   .optlist{ display:flex; flex-direction:column; gap:5px; margin-top:2px;}
+  .optlist.inactive{ opacity:.45; }
   .opt{
     display:flex; align-items:center; gap:8px;
     font-size:13.5px; font-weight:600; color:var(--text-muted);
@@ -251,7 +252,8 @@
   /* summary list on the left, a second copy of the two toggles that change it on the right */
   .quick-risk-wrap{ display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
   .quick-risk-main{ flex:1 1 460px; min-width:0; }
-  .quick-risk-controls{ display:flex; flex-direction:column; gap:16px; margin-top:8px; }
+  /* Same top margin as .totals, so the controls start level with the Grand total. */
+  .quick-risk-controls{ display:flex; flex-direction:column; gap:16px; margin-top:34px; }
   .quick-risk .qr-value{ font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; white-space:nowrap;}
   .totals .stat .label{ font-size:14px; letter-spacing:.08em;}
   .totals .stat .value{ font-size:30px;}
