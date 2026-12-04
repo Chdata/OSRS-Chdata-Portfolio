@@ -248,6 +248,31 @@
   }
   .quick-risk .qr-name{ font-size:13.5px; color:var(--text-muted);}
   .quick-risk .qr-hl{ color:var(--accent-gold); font-weight:700;}
+  /* small on/off switch beside the "Value Risked on Death" heading */
+  .quick-risk-head .chart-toggle{
+    margin-left:10px; padding:3px 9px; vertical-align:middle;
+    font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--text-muted);
+  }
+  .quick-risk-head .chart-toggle.on{ background:#2c3a24; border-color:var(--green); color:var(--green); }
+
+  /* optional bar graph under the Value Risked list */
+  .qr-chart{
+    max-width:840px; margin-top:10px; padding:12px 12px 8px;
+    background:var(--bg-slot); border:1px solid var(--border-stone); border-radius:4px;
+  }
+  .qr-chart[hidden]{ display:none; }
+  .qr-chart-plot{
+    display:flex; align-items:flex-end; gap:12px; height:180px;
+    border-bottom:1px solid var(--border-stone-light);
+  }
+  .qr-chart-col{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
+  .qr-chart-val{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; margin-bottom:3px; white-space:nowrap; }
+  .qr-chart-bar{ width:100%; max-width:64px; border-radius:3px 3px 0 0; transition:height .25s ease; }
+  .qr-chart-bar[data-nonzero]{ min-height:2px; }
+  .qr-chart-labels{ display:flex; gap:12px; margin-top:6px; }
+  .qr-chart-label{ flex:1; min-width:0; text-align:center; font-size:11px; line-height:1.3; color:var(--text-muted); overflow-wrap:anywhere; }
+  .qr-chart-label .qr-hl{ color:var(--accent-gold); font-weight:700; }
   .quick-risk-note{ margin-top:10px; max-width:560px; font-size:14.5px; color:var(--text-muted); line-height:1.55;}
   /* summary list on the left, a second copy of the two toggles that change it on the right */
   .quick-risk-wrap{ display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }

@@ -1,0 +1,107 @@
+/* Money Making Chart - one horizontal bar per method from the OSRS Wiki
+   money making guide. Stone/gold palette matches the portfolio index. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #14100a;
+  --panel:       #1e1a12;
+  --panel-2:     #2e2618;
+  --border:      #5a4a30;
+  --text:        #d8c89a;
+  --text-dim:    #a89870;
+  --gold:        #f0d890;
+  --bar:         #c9a54a;
+  --bar-wild:    #d0473a;
+  --bar-pvp:     #6f9bd8;
+  --grid:        rgba(216, 200, 154, 0.08);
+}
+
+html, body { background: var(--bg); }
+body {
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.back-bar { background: #0a0804; border-bottom: 2px solid #5a4a2a; padding: 6px 12px; }
+.back-bar a {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(180deg, #3a2e1a, #241c0e);
+  border: 1px solid #7a6a4a; border-radius: 3px; padding: 5px 12px;
+  font-family: 'RSUF', 'Times New Roman', serif; font-size: 13px;
+  color: var(--gold); text-decoration: none; letter-spacing: .03em;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.page { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+h1 {
+  font-family: 'RSUF', 'Times New Roman', serif; font-weight: normal;
+  font-size: 34px; color: var(--gold); text-shadow: 2px 2px 0 #000;
+}
+.intro { color: var(--text-dim); margin: 6px 0 18px; max-width: 760px; }
+.intro a { color: var(--gold); }
+
+/* Filters: one row, wraps on narrow screens */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 4px;
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.controls input[type=search], .controls select {
+  background: #0f0c07; color: var(--text); border: 1px solid var(--border);
+  border-radius: 3px; padding: 6px 8px; font-size: 13px;
+}
+.controls input[type=search] { flex: 1 1 200px; min-width: 0; }
+.controls label { display: inline-flex; gap: 5px; align-items: center; color: var(--text-dim); font-size: 13px; cursor: pointer; }
+
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 13px; color: var(--text-dim); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.legend img { width: 15px; height: 15px; image-rendering: pixelated; }
+
+/* Chart rows */
+.chart { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 6px 0; }
+.row {
+  display: grid; grid-template-columns: 44px 22px minmax(150px, 290px) 1fr;
+  align-items: center; gap: 6px; padding: 2px 12px 2px 8px; min-height: 24px;
+}
+.row:hover { background: rgba(240, 216, 144, 0.06); }
+.rank { text-align: right; color: var(--text-dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+.icon { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; }
+.icon img { width: 18px; height: 18px; image-rendering: pixelated; }
+.icon img.item { width: 20px; height: 22px; object-fit: contain; image-rendering: auto; }
+.name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.name a { color: var(--text); text-decoration: none; }
+.name a:hover { color: var(--gold); text-decoration: underline; }
+.track {
+  position: relative; height: 14px; display: flex; align-items: center; gap: 6px;
+  background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+.bar { height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--bar); flex: none; }
+.row.wild .bar { background: var(--bar-wild); }
+.row.pvp .bar  { background: var(--bar-pvp); }
+.val { font-size: 12px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.empty { padding: 24px; text-align: center; color: var(--text-dim); }
+
+.tip {
+  position: fixed; z-index: 10; pointer-events: none; display: none;
+  max-width: 320px; background: #0c0905; border: 1px solid #7a6a4a; border-radius: 4px;
+  padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.6);
+}
+.tip b { display: block; color: var(--gold); font-weight: normal; font-size: 13px; margin-bottom: 4px; }
+.tip .gp { color: var(--text); font-size: 15px; margin-bottom: 4px; }
+.tip div { color: var(--text-dim); }
+
+.source { margin-top: 14px; font-size: 12px; color: var(--text-dim); }
+.source a { color: var(--gold); }
+
+@media (max-width: 640px) {
+  h1 { font-size: 26px; }
+  .row { grid-template-columns: 30px 20px 1fr; row-gap: 2px; padding: 4px 8px; }
+  .track { grid-column: 2 / -1; }
+}

@@ -109,11 +109,12 @@
           <div class="stat"><div class="label">Grand total</div><div class="value" id="totAll">--</div></div>
         </div>
         <div class="quick-risk-headrow">
-          <span class="quick-risk-head">Value Risked on Death</span>
+          <span class="quick-risk-head">Value Risked on Death <button id="riskChartBtn" class="chart-toggle" type="button" aria-pressed="false" aria-controls="quickRiskChart">Bar graph: Off</button></span>
           <span class="qr-col-head">%age of Total</span>
           <span class="qr-col-head">%age vs PvM</span>
         </div>
         <div class="quick-risk" id="quickRisk"></div>
+        <div class="qr-chart" id="quickRiskChart" hidden></div>
         <div class="quick-risk-headrow">
           <span class="quick-risk-head">Value of Post-Wilderness Loot Saved On Death</span>
           <span class="qr-col-head">%age of Loot</span>
@@ -2284,9 +2285,92 @@ function pctLabel(part, whole){
 // death's whole cost (gear fees, minimums, charges and all), which goes negative when
 // the death cost more than the trip made.
 function renderQuickRisk(result){
+  lastQuickResult = result;
   renderQuickList('quickRisk', result, 'risked');
+  renderQuickRiskChart(result);
   renderQuickList('quickProfit', result, 'profit');
   renderQuickList('quickNet', result, 'net');
+}
+
+/* ---------------------------------------------------------------
+   OPTIONAL BAR GRAPH for Value Risked on Death
+--------------------------------------------------------------- */
+let riskChartOn = false;
+let lastQuickResult = null;
+
+// Short gp label for the top of a bar: 950, 12.4K, 3.2M, 1.05B.
+function fmtGpShort(n){
+  if(n === null || n === undefined || isNaN(n)) return '--';
+  const a = Math.abs(n);
+  const trim = v => v.toFixed(v < 10 ? 2 : v < 100 ? 1 : 0).replace(/\.?0+$/, '');
+  if(a >= 1e9) return trim(n / 1e9) + 'B';
+  if(a >= 1e6) return trim(n / 1e6) + 'M';
+  if(a >= 1e3) return trim(n / 1e3) + 'K';
+  return String(Math.round(n));
+}
+
+// One column per summary scenario, in the same order and colours as the list above.
+// Heights are measured against the grand total (or the largest fee, if a minimum
+// charge pushes a death past the loadout's own value), so a full bar means
+// "everything is lost".
+function renderQuickRiskChart(result){
+  const box = document.getElementById('quickRiskChart');
+  box.hidden = !riskChartOn;
+  box.innerHTML = '';
+  if(!riskChartOn || !result) return;
+  const { scenarios, total } = result;
+  const rows = QUICK_RISK_IDS
+    .map(id => scenarios.find(x => x.id === id))
+    .filter(Boolean);
+  const hasFee = s => s.fee !== null && s.fee !== undefined;
+  const scale = Math.max(total, ...rows.filter(hasFee).map(s => s.fee), 1);
+
+  const plot = document.createElement('div');
+  plot.className = 'qr-chart-plot';
+  const labels = document.createElement('div');
+  labels.className = 'qr-chart-labels';
+
+  rows.forEach(s => {
+    const ok = hasFee(s);
+    const pct = ok ? Math.max(0, s.fee) / scale * 100 : 0;
+    const color = ok ? riskColor(s.fee, total) : 'var(--text-muted)';
+    const col = document.createElement('div');
+    col.className = 'qr-chart-col';
+    col.title = `${s.name}: ${ok ? fmtGp(s.fee) : (s.feeText || 'Varies')}`;
+    col.innerHTML =
+      `<span class="qr-chart-val" style="color:${color}">${ok ? fmtGpShort(s.fee) : '?'}</span>` +
+      `<div class="qr-chart-bar" style="height:${pct}%; background:${color}"${ok && s.fee > 0 ? ' data-nonzero' : ''}></div>`;
+    plot.appendChild(col);
+
+    const name = s.id === 'blessed-status'
+      ? s.name.replace('Blessed Status', '<span class="qr-hl">Blessed Status</span>')
+      : s.name;
+    const lab = document.createElement('div');
+    lab.className = 'qr-chart-label';
+    lab.innerHTML = name;
+    labels.appendChild(lab);
+  });
+
+  box.appendChild(plot);
+  box.appendChild(labels);
+}
+
+function wireRiskChartButton(){
+  const btn = document.getElementById('riskChartBtn');
+  const sync = () => {
+    btn.classList.toggle('on', riskChartOn);
+    btn.setAttribute('aria-pressed', String(riskChartOn));
+    btn.textContent = `Bar graph: ${riskChartOn ? 'On' : 'Off'}`;
+  };
+  try { riskChartOn = localStorage.getItem('pkRiskChart') === '1'; } catch(e){}
+  sync();
+  renderQuickRiskChart(lastQuickResult);
+  btn.addEventListener('click', () => {
+    riskChartOn = !riskChartOn;
+    try { localStorage.setItem('pkRiskChart', riskChartOn ? '1' : '0'); } catch(e){}
+    sync();
+    renderQuickRiskChart(lastQuickResult);
+  });
 }
 
 function renderQuickList(boxId, result, mode){
@@ -2593,6 +2677,7 @@ function init(){
 
   wireLootbagButton('lootbagBtn2');
   syncLootbagButtons();
+  wireRiskChartButton();
 
   loadPrices();
 }
