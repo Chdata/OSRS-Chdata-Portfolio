@@ -273,6 +273,14 @@
   .qr-chart-labels{ display:flex; gap:12px; margin-top:6px; }
   .qr-chart-label{ flex:1; min-width:0; text-align:center; font-size:11px; line-height:1.3; color:var(--text-muted); overflow-wrap:anywhere; }
   .qr-chart-label .qr-hl{ color:var(--accent-gold); font-weight:700; }
+  /* horizontal graph mode: a share-of-total fill behind each Value Risked row */
+  .quick-risk .qr-row{ position:relative; overflow:hidden; }
+  .quick-risk .qr-row .qr-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    opacity:.18; pointer-events:none; transition:width .25s ease;
+  }
+  .quick-risk .qr-row .qr-name,
+  .quick-risk .qr-row .qr-value{ position:relative; }
   .quick-risk-note{ margin-top:10px; max-width:560px; font-size:14.5px; color:var(--text-muted); line-height:1.55;}
   /* summary list on the left, a second copy of the two toggles that change it on the right */
   .quick-risk-wrap{ display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
@@ -326,3 +334,17 @@
 
   footer.page{ text-align:center; color:var(--text-muted); font-size:12px; margin-top:30px;}
   a{ color:var(--accent-gold); }
+
+  /* left/right arrow boxes that step through the preset list */
+  .preset-stepper{ display:flex; align-items:center; gap:8px; margin-top:2px; }
+  .preset-stepper .step-btn{
+    flex:none; width:38px; height:34px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:var(--accent-gold);
+    user-select:none; -webkit-user-select:none;
+  }
+  .preset-step-name{
+    flex:1; min-width:0; max-width:190px; text-align:center;
+    font-size:12.5px; font-weight:600; line-height:1.3;
+    text-transform:none; letter-spacing:0; color:var(--text-primary);
+  }
